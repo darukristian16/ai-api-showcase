@@ -12,8 +12,8 @@ const handler = NextAuth({
       },
       async authorize(credentials) {
         const validCredentials = {
-          username: "admin",
-          password: bcrypt.hashSync("admin", 10)
+          username: process.env.DEMO_USERNAME || "",
+          password: bcrypt.hashSync(process.env.DEMO_PASSWORD || crypto.randomUUID(), 10)
         }
 
         if (credentials?.username === validCredentials.username &&
